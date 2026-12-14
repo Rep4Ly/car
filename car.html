@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Машинка</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB, #e0f6ff);
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 100px;
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #FFD700;
+        }
+
+        .road {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background: #2c3e50;
+            border-top: 5px solid #1a252f;
+        }
+
+        .road::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(
+                to right,
+                #fff 0,
+                #fff 40px,
+                transparent 40px,
+                transparent 80px
+            );
+            transform: translateY(-50%);
+        }
+
+
+        .car {
+            position: absolute;
+            bottom: 120px;
+            left: -200px; 
+            width: 200px;
+            height: 50px;
+            background: #e74c3c;
+            border-radius: 20px 30px 10px 10px;
+
+            animation: driveIn 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .car::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 30px;
+            width: 110px;
+            height: 40px;
+            background: #c0392b;
+            border-radius: 30px 40px 0 0;
+        }
+
+        .car::after {
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 5px);
+            left: 40px;
+            width: 90px;
+            height: 25px;
+            background: #34495e;
+            border-radius: 20px 30px 0 0;
+        }
+
+        .wheel {
+            position: absolute;
+            bottom: -20px;
+            width: 45px;
+            height: 45px;
+            background: #222;
+            border: 6px solid #bdc3c7;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        .wheel::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: #999;
+            transform: translate(-50%, -50%);
+        }
+
+        .wheel.rear {
+            left: 20px;
+        }
+
+        .wheel.front {
+            right: 20px;
+        }
+
+        @keyframes driveIn {
+            0% {
+                left: -200px;
+            }
+            100% {
+                left: calc(100vw - 250px); 
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <div class="sun"></div>
+        <div class="road">
+            <div class="car">
+                <div class="wheel rear"></div>
+                <div class="wheel front"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
